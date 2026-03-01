@@ -3,78 +3,152 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UJIKOM 2026 | ALIF FADILLAH</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Ujikom 2026 - Alif Fadillah Sidiq</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap');
-        
+        /* Import Font dari Google Fonts biar makin kece */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
         body {
-            font-family: 'Plus+Jakarta+Sans', sans-serif;
-            background-color: #0f172a;
-            color: #f8fafc;
+            /* Animasi Background Gradasi Biru ke Hitam */
+            background: linear-gradient(135deg, #000000 0%, #001f3f 50%, #0072ff 100%);
+            background-size: 200% 200%;
+            animation: gradientBG 10s ease infinite;
+            color: #ffffff;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
         }
 
-        .glow-text {
-            text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+        /* Keyframe untuk background bergerak */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
-        .btn-gaskeun {
-            background: linear-gradient(90deg, #38bdf8, #818cf8);
-            transition: all 0.3s ease;
+        /* Efek cahaya/bola di belakang card */
+        .glow-circle-1 {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: #0072ff;
+            border-radius: 50%;
+            filter: blur(80px);
+            top: 10%;
+            left: 20%;
+            animation: pulse 6s infinite alternate;
+            z-index: 0;
         }
 
-        .btn-gaskeun:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 25px rgba(56, 189, 248, 0.6);
+        .glow-circle-2 {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: #4facfe;
+            border-radius: 50%;
+            filter: blur(80px);
+            bottom: 10%;
+            right: 20%;
+            animation: pulse 8s infinite alternate-reverse;
+            z-index: 0;
         }
 
-        .glass-card {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(10px);
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        /* Glassmorphism Card Effect */
+        .card {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
             border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 4rem;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            animation: float 6s ease-in-out infinite;
+            max-width: 600px;
+            width: 90%;
+        }
+
+        /* Animasi mengambang (floating) */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #4facfe;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            /* Teks dengan gradasi */
+            background: -webkit-linear-gradient(45deg, #ffffff, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #0052D4, #4364F7, #6FB1FC);
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(0, 114, 255, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .badge:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 114, 255, 0.6);
+        }
+
+        /* Responsive Design buat di HP */
+        @media (max-width: 768px) {
+            .title { font-size: 2.5rem; }
+            .card { padding: 2.5rem 1.5rem; }
+            .subtitle { font-size: 1rem; }
+            .badge { font-size: 1rem; }
         }
     </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-6">
+<body>
 
-    <div class="max-w-4xl w-full text-center">
-        <span class="px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-sm font-bold tracking-widest uppercase mb-6 inline-block">
-            UJIKOM 2026 PROJECT
-        </span>
+    <div class="glow-circle-1"></div>
+    <div class="glow-circle-2"></div>
 
-        <h1 class="text-5xl md:text-7xl font-extrabold mb-4 glow-text">
-            ALIF FADILLAH <span class="text-blue-500">SIDIQ</span>
-        </h1>
-        
-        <p class="text-xl md:text-2xl text-slate-400 mb-8 font-medium">
-            TKJ 2 • Network & System Administrator
-        </p>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
-            <div class="glass-card p-6 rounded-2xl">
-                <h3 class="text-blue-400 font-bold">Status</h3>
-                <p class="text-white">Ready for UJIKOM</p>
-            </div>
-            <div class="glass-card p-6 rounded-2xl">
-                <h3 class="text-blue-400 font-bold">Class</h3>
-                <p class="text-white">XII TKJ 2</p>
-            </div>
-            <div class="glass-card p-6 rounded-2xl">
-                <h3 class="text-blue-400 font-bold">Vibe</h3>
-                <p class="text-white italic">#GASSKEUNN</p>
-            </div>
-        </div>
-
-        <div class="flex flex-wrap justify-center gap-6 mb-12 opacity-70">
-            <span class="hover:text-blue-400 transition cursor-default">MikroTik</span>
-            <span class="hover:text-blue-400 transition cursor-default">Cisco</span>
-            <span class="hover:text-blue-400 transition cursor-default">Linux Server</span>
-            <span class="hover:text-blue-400 transition cursor-default">Cyber Security</span>
-        </div>
-
-        <a href="https://dekoq13.github.io/buat-dara/" target="_blank" class="btn-gaskeun px-10 py-4 rounded-full text-white font-black text-xl uppercase tracking-tighter">
-            HEYY PENCET DONGG!
-        </a>
+    <div class="card">
+        <p class="subtitle">Welcome to UJIKOM 2026</p>
+        <h1 class="title">ALIF FADILLAH SIDIQ</h1>
+        <div class="badge">XII KELAS TKJ 2</div>
     </div>
 
 </body>
